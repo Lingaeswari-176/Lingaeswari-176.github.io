@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lingaeswari Kathirvel — AI/ML Portfolio</title>
+<meta name="description" content="Portfolio of Lingaeswari Kathirvel, a pre-final-year Computer Science student building agentic AI systems, NLP models and explainable machine learning. Open to internships.">
+<meta property="og:title" content="Lingaeswari Kathirvel — AI/ML Portfolio">
+<meta property="og:description" content="Agentic AI, NLP and explainable machine learning projects, three internships and a 9.5 CGPA. Open to internships.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lingaeswari-176.github.io/">
+<meta property="og:image" content="https://lingaeswari-176.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A personal portfolio website for a computer science student focused on AI and machine learning. The opening section looks like an ML model card with a live animated neural network. It lists an agentic email assistant built with LangGraph, an explainable insurance claim anomaly detector and other ML projects, with a project filter, internships, skills and contact links. Single page with light and dark themes and a theme toggle. Also known as a developer portfolio or online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: sticky header, then a split hero (name and pitch on the left, an ML "model card" with a live network on the right), then wide card sections on a cool paper ground. */
+:root{
+  --bg:#eef1f5;--surface:#ffffff;--surface2:#f5f7fa;--text:#0b1220;--muted:#516074;--border:#d8dee8;
+  --accent:#0d7f74;--accent-soft:#dff2ef;--on-accent:#ffffff;--link:#2f4fd0;--pulse:#d9930d;--chip:#e8ecf2;
+  --dot:rgba(11,18,32,.16);--glow:rgba(13,127,116,.11);
+  --shadow:0 1px 2px rgba(11,18,32,.06),0 12px 28px -16px rgba(11,18,32,.22);
+  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0e15;--surface:#111826;--surface2:#0d1320;--text:#e7ebf3;--muted:#93a0b5;--border:#212b3b;
+    --accent:#34d6c0;--accent-soft:#0f2e2b;--on-accent:#04201c;--link:#8ea8ff;--pulse:#ffc857;--chip:#182131;
+    --dot:rgba(231,235,243,.13);--glow:rgba(52,214,192,.13);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 28px -16px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a0e15;--surface:#111826;--surface2:#0d1320;--text:#e7ebf3;--muted:#93a0b5;--border:#212b3b;
+  --accent:#34d6c0;--accent-soft:#0f2e2b;--on-accent:#04201c;--link:#8ea8ff;--pulse:#ffc857;--chip:#182131;
+  --dot:rgba(231,235,243,.13);--glow:rgba(52,214,192,.13);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 28px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(68px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono)}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
+@supports (backdrop-filter:blur(8px)){header{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
+header .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font:700 17px var(--display);letter-spacing:-.01em;white-space:nowrap;color:var(--text)}
+.brand:hover{text-decoration:none}
+nav{display:flex;gap:6px;overflow-x:auto;margin-left:auto;scrollbar-width:none;min-width:0}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--muted);font-size:14px;font-weight:500;white-space:nowrap;padding:6px 10px;border-radius:8px}
+nav a:hover{color:var(--text);text-decoration:none;background:var(--chip)}
+nav a[aria-current="true"]{color:var(--text);background:var(--accent-soft)}
+.iconbtn{width:36px;height:36px;flex:none;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer}
+.iconbtn:hover{border-color:var(--accent)}
+
+/* shared */
+section{padding-block:72px 8px}
+.eyebrow{font:500 12.5px var(--mono);letter-spacing:.04em;color:var(--accent);margin:0 0 8px}
+h2{font:700 clamp(26px,4vw,34px)/1.15 var(--display);letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 28px;max-width:62ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;font:600 15px var(--body);border:1px solid var(--border);color:var(--text);background:var(--surface);cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.btn:hover{text-decoration:none;border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{box-shadow:0 8px 20px -10px var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;min-width:0;box-shadow:var(--shadow)}
+.card h3{margin:6px 0 8px;font:600 19px/1.25 var(--display);letter-spacing:-.01em}
+.card p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.tag{display:inline-block;font:500 12px var(--mono);background:var(--chip);color:var(--muted);padding:3px 10px;border-radius:999px;margin:0 6px 6px 0}
+.kicker{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.spot{position:relative;overflow:hidden}
+.spot::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 62%)}
+.spot:hover::after{opacity:1}
+
+/* hero */
+.hero{position:relative;padding-block:clamp(36px,7vw,80px) 8px}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(var(--dot) 1px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 72% 28%,#000,transparent 72%);mask-image:radial-gradient(ellipse 70% 80% at 72% 28%,#000,transparent 72%)}
+.hero>*{position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,56px);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:6px 14px;font:600 13px var(--body)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+h1{font:700 clamp(40px,8vw,76px)/.98 var(--display);letter-spacing:-.04em;margin:20px 0 18px;text-wrap:balance}
+h1 span{color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);max-width:52ch;margin:0 0 26px}
+.mcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.mcard-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border);font:500 12px var(--mono);color:var(--muted)}
+.net{position:relative;background:var(--surface2);border-bottom:1px solid var(--border)}
+.net canvas{display:block;width:100%;height:190px}
+.net span{position:absolute;left:12px;bottom:8px;font:500 11px var(--mono);color:var(--muted)}
+dl.spec{margin:0;padding:14px 16px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;font-size:14px}
+dl.spec dt{font:500 12.5px/1.75 var(--mono);color:var(--muted)}
+dl.spec dd{margin:0;overflow-wrap:anywhere}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--pulse);animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pulse) 65%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:40px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+.stat b{display:block;font:700 34px/1.1 var(--display);letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+
+/* about */
+.about p{margin:0;color:var(--muted);font-size:17px;max-width:70ch}
+.about .card{padding:26px}
+
+/* projects */
+.feature{display:grid;gap:28px;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);border-color:var(--accent)}
+.feature h3{font-size:25px}
+ul.clean{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:15px}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;justify-content:center;counter-reset:s}
+.flow li{position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid transparent;font-size:14.5px;color:var(--muted);transition:background .3s,border-color .3s,color .3s,transform .3s}
+.flow li .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--mono);background:var(--chip);color:var(--muted);transition:background .3s,color .3s}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:25px;top:100%;height:6px;width:2px;background:var(--border);margin-top:0}
+.flow li.on{background:var(--accent-soft);border-color:var(--accent);color:var(--text);transform:translateX(4px)}
+.flow li.on .n{background:var(--accent);color:var(--on-accent)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:34px 0 4px}
+.chip{font:500 13.5px var(--body);padding:7px 15px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip.is-on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.count{margin:0 0 0 auto;font:500 12px var(--mono);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;margin-top:14px}
+.proj{transition:transform .22s,border-color .22s}
+.proj:hover{transform:translateY(-4px);border-color:var(--accent)}
+.proj.hl{border-color:var(--link)}
+.proj.hl .kicker{color:var(--link)}
+
+/* experience */
+.timeline{border-left:2px solid var(--border);margin-left:6px;padding-left:26px}
+.job{position:relative;margin-bottom:14px}
+.job::before{content:"";position:absolute;left:-34px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-sizing:content-box}
+.job h3{margin:0 0 2px;font-size:17px}
+.job .when{font:500 12.5px var(--mono);color:var(--muted);margin-bottom:8px}
+.job ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.now{display:inline-block;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.skills h3{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px;color:var(--accent)}
+.skills .tag{transition:background .18s,color .18s}
+.skills .tag:hover{background:var(--accent-soft);color:var(--accent)}
+
+/* achievements */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.two li{margin-bottom:6px}
+.two h3{margin:0 0 12px;font-size:18px}
+
+/* contact */
+.contact{text-align:center;padding:44px 20px;border-color:var(--accent)}
+.contact h2{font-size:clamp(28px,5vw,40px)}
+.contact .sub{margin:0 auto 22px}
+.addr{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:0 0 18px}
+.addr code{font:600 15px/1.4 var(--mono);background:var(--chip);padding:9px 14px;border-radius:10px;user-select:all;overflow-wrap:anywhere}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:48px 16px}
+
+@media (max-width:860px){.hero-grid,.feature{grid-template-columns:1fr}}
+@media (max-width:720px){.two{grid-template-columns:1fr}.brand{display:none}nav{margin-left:0}.count{margin-left:0;width:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="brand" href="#top">Lingaeswari K.</a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
+    <a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme" title="Switch theme">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+  </button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="badge"><i></i>Microsoft Student Ambassador</span>
+      <h1>Lingaeswari <span>Kathirvel</span></h1>
+      <p class="lead">Pre-final-year Computer Science student building agentic AI systems, NLP models and explainable machine learning. I like projects that go beyond notebooks and solve real problems.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn" href="https://github.com/Lingaeswari-176">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/lingaeswari-kathirvel-40636b328">LinkedIn</a>
+      </div>
+    </div>
+    <aside class="mcard" aria-label="Profile summary">
+      <div class="mcard-top"><span>model_card.yaml</span><span>v2026</span></div>
+      <div class="net" aria-hidden="true"><canvas id="net"></canvas><span>forward pass · live</span></div>
+      <dl class="spec">
+        <dt>name</dt><dd>Lingaeswari Kathirvel</dd>
+        <dt>base</dt><dd>B.E. CSE, Jeppiaar Engineering College</dd>
+        <dt>trained</dt><dd>2024 – 2028 · Chennai</dd>
+        <dt>cgpa</dt><dd>9.5 / 10 · University Topper</dd>
+        <dt>focus</dt><dd>Agentic AI, NLP, explainable ML</dd>
+        <dt>stack</dt><dd>Python, scikit-learn, PyTorch, LangGraph</dd>
+        <dt>status</dt><dd><span class="live"><i></i>Open to internships</span></dd>
+      </dl>
+    </aside>
+  </div>
+  <div class="stats">
+    <div class="stat"><b data-count="9.5" data-dec="1">9.5</b><span>CGPA · University Topper</span></div>
+    <div class="stat"><b data-count="3">3</b><span>AI/ML and Python internships</span></div>
+    <div class="stat"><b data-count="92" data-suf="%">92%</b><span>Fake news detection accuracy</span></div>
+    <div class="stat"><b data-count="6">6</b><span>AI/ML projects built</span></div>
+  </div>
+</div></section>
+
+<section id="about" class="about"><div class="wrap">
+  <p class="eyebrow">› about</p>
+  <h2>About me</h2>
+  <p class="sub">B.E. Computer Science and Engineering · Jeppiaar Engineering College, Chennai · 2024–2028</p>
+  <div class="card">
+    <p>I’m a third-year CSE undergraduate with hands-on experience in machine learning, Python development and data analytics through three internships. I work with scikit-learn, pandas, NumPy, TensorFlow, PyTorch and LangGraph, and I’m most excited about LLM agents, NLP and making ML decisions explainable. As a Microsoft Student Ambassador, I promote Microsoft technologies and help organise tech events that get students building.</p>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <p class="eyebrow">› projects</p>
+  <h2>Projects</h2>
+  <p class="sub">Selected work in agentic AI, anomaly detection, NLP and recommendation systems.</p>
+
+  <article class="card feature spot">
+    <div>
+      <span class="kicker">Featured project</span>
+      <h3>Ambient Email Assistant with LangGraph</h3>
+      <p>An ambient AI agent that autonomously reads, analyses and responds to emails. It drafts replies, summarises long messages and generates intelligent responses through multi-step LLM workflows orchestrated with LangGraph.</p>
+      <ul class="clean">
+        <li>Stateful multi-step workflow with conditional routing between steps</li>
+        <li>Automated drafting, summarisation and response generation</li>
+        <li>Multi-step LLM workflows built with LangGraph and Python</li>
+      </ul>
+      <span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">Python</span><span class="tag">LLM agents</span>
+      <div class="btns" style="margin-top:10px"><a class="btn primary" href="https://github.com/Lingaeswari-176/Building-an-Ambient-Agent-with-LangGraph-for-an-Email-Assistant">View on GitHub</a></div>
+    </div>
+    <ol class="flow" id="flow" aria-label="Agent workflow">
+      <li><span class="n">1</span>New email arrives</li>
+      <li><span class="n">2</span>Analyse and classify</li>
+      <li><span class="n">3</span>Route by priority</li>
+      <li><span class="n">4</span>Summarise or draft reply</li>
+      <li><span class="n">5</span>Respond or flag for review</li>
+    </ol>
+  </article>
+
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button class="chip is-on" type="button" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-f="agents" aria-pressed="false">LLM and agents</button>
+    <button class="chip" type="button" data-f="nlp" aria-pressed="false">NLP</button>
+    <button class="chip" type="button" data-f="ml" aria-pressed="false">Classical ML</button>
+    <span class="count" id="count" aria-live="polite">Showing 5 of 5 projects</span>
+  </div>
+
+  <div class="grid">
+    <article class="card spot proj hl" data-cat="ml">
+      <span class="kicker">Insurance · Explainable AI</span>
+      <h3>ClaimWise AI</h3>
+      <p>Explainable motor insurance claim verification and anomaly detection. It flags suspicious claims and shows why each one was flagged, so reviewers can trust and act on the result.</p>
+      <span class="tag">Anomaly detection</span><span class="tag">Explainable AI</span><span class="tag">Python</span><span class="tag">ML</span>
+    </article>
+    <article class="card spot proj" data-cat="nlp">
+      <span class="kicker">Recommendation · NLP</span>
+      <h3>Women Career Break Job Recommendation System</h3>
+      <p>An AI job recommendation engine for women re-entering the workforce. Uses NLP for job description parsing and collaborative filtering for personalised matches.</p>
+      <span class="tag">NLP</span><span class="tag">Collaborative filtering</span><span class="tag">Python</span>
+    </article>
+    <article class="card spot proj" data-cat="agents">
+      <span class="kicker">LLM · Career tools</span>
+      <h3>Interview Trainer Agent</h3>
+      <p>An interview preparation assistant that generates domain-specific questions, evaluates answers and gives structured feedback using LLM pipelines.</p>
+      <span class="tag">LLM</span><span class="tag">Agents</span><span class="tag">Python</span>
+    </article>
+    <article class="card spot proj" data-cat="nlp">
+      <span class="kicker">NLP · Classification</span>
+      <h3>Fake News Detection</h3>
+      <p>Binary classifier for fake news articles using TF-IDF with Logistic Regression and Naive Bayes, reaching 92% accuracy on the test set.</p>
+      <span class="tag">TF-IDF</span><span class="tag">scikit-learn</span><span class="tag">92% accuracy</span>
+    </article>
+    <article class="card spot proj" data-cat="ml">
+      <span class="kicker">Supervised learning · ML</span>
+      <h3>Tree Species Classification</h3>
+      <p>Supervised classification model for tree species identification with feature selection, hyperparameter tuning and evaluation on accuracy, precision and recall.</p>
+      <span class="tag">Random Forest</span><span class="tag">Decision Trees</span><span class="tag">scikit-learn</span>
+    </article>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <p class="eyebrow">› experience</p>
+  <h2>Experience</h2>
+  <p class="sub">Community leadership and three hands-on internships.</p>
+  <div class="timeline">
+    <div class="job card"><h3>Microsoft Student Ambassador (Associate) · Microsoft<span class="now">Current</span></h3><div class="when">Oct 2026 – Present · Remote</div>
+      <ul><li>Promote Microsoft technologies and student engagement through peer learning and campus initiatives.</li><li>Organise and support tech events that encourage students to explore Microsoft tools and emerging technologies.</li></ul></div>
+    <div class="job card"><h3>AI/ML Engineer Intern · Infosys Springboard</h3><div class="when">Nov 2025 – Jan 2026 · Remote</div>
+      <ul><li>Built Python data preprocessing pipelines and trained basic ML models with scikit-learn.</li><li>Completed hands-on tasks in supervised learning, feature engineering and ML fundamentals.</li></ul></div>
+    <div class="job card"><h3>AI &amp; Data Analytics Intern · Edunet Foundation (Shell Edunet)</h3><div class="when">Sep 2025 – Nov 2025</div>
+      <ul><li>Built a tree species classification model with Decision Trees and Random Forest.</li><li>Performed data cleaning, EDA and feature selection to improve model accuracy.</li></ul></div>
+    <div class="job card"><h3>Python Developer Intern · Coding Samurai</h3><div class="when">Jun 2025 – Aug 2025</div>
+      <ul><li>Built modular Python applications focused on logic building, OOP and clean code.</li><li>Used Git and GitHub for version control, branching and collaborative submissions.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <p class="eyebrow">› skills</p>
+  <h2>Skills</h2>
+  <p class="sub">Tools I use to build and ship.</p>
+  <div class="skills">
+    <div class="card"><h3>Languages</h3><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">C</span></div>
+    <div class="card"><h3>ML and AI</h3><span class="tag">scikit-learn</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">LangGraph</span><span class="tag">NLP</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span></div>
+    <div class="card"><h3>Data</h3><span class="tag">EDA</span><span class="tag">Data visualisation</span><span class="tag">Feature engineering</span><span class="tag">MySQL</span></div>
+    <div class="card"><h3>Core CS</h3><span class="tag">Data structures</span><span class="tag">Algorithms</span><span class="tag">OOP</span><span class="tag">AI and ML</span></div>
+    <div class="card"><h3>Tools</h3><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jupyter</span><span class="tag">VS Code</span></div>
+  </div>
+</div></section>
+
+<section id="achievements"><div class="wrap">
+  <p class="eyebrow">› achievements</p>
+  <h2>Certifications and achievements</h2>
+  <p class="sub">Recognition and continuous learning.</p>
+  <div class="two">
+    <div class="card"><h3>Certifications</h3><ul>
+      <li>Microsoft Azure AI Fundamentals · Sep 2026</li>
+      <li>Machine Learning with Python (V2) · Coursera · Aug 2025</li>
+      <li>Getting Started with Artificial Intelligence · IBM · Jul 2025</li>
+      <li>Python Coder · Kaggle · Jul 2025</li>
+      <li>Mastering SQL with MySQL · Udemy · Mar 2025</li></ul></div>
+    <div class="card"><h3>Achievements</h3><ul>
+      <li>University Topper, CSE Department</li>
+      <li>Infosys Women iHackathon 2025 · selected and participated at national level</li>
+      <li>Hybrid Hackz 2025 · presented a technical solution at an intercollegiate hackathon</li>
+      <li>Microsoft Student Ambassador</li></ul></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="card contact">
+    <p class="eyebrow">› contact</p>
+    <h2>Let’s build something together</h2>
+    <p class="sub">Open to internships and collaborations in AI, ML and software engineering.</p>
+    <div class="addr">
+      <code id="email-text">lingaeswarikathir@gmail.com</code>
+      <button class="btn" id="copy-email" type="button">Copy email</button>
+    </div>
+    <div class="btns" style="justify-content:center">
+      <a class="btn primary" href="mailto:lingaeswarikathir@gmail.com">Email me</a>
+      <a class="btn" href="https://linkedin.com/in/lingaeswari-kathirvel-40636b328">LinkedIn</a>
+      <a class="btn" href="https://github.com/Lingaeswari-176">GitHub</a>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer>© 2026 Lingaeswari Kathirvel · Chennai, India</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* theme toggle */
+  var tbtn = document.getElementById('theme');
+  function currentTheme() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  try {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+  if (tbtn) tbtn.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  /* count-up stats */
+  if (!reduce) {
+    [].forEach.call(document.querySelectorAll('[data-count]'), function (el) {
+      var to = parseFloat(el.getAttribute('data-count'));
+      var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+      var suf = el.getAttribute('data-suf') || '';
+      var t0 = null;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / 1000);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = (to * e).toFixed(dec) + suf;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* workflow stepper */
+  var steps = [].slice.call(document.querySelectorAll('#flow li'));
+  if (steps.length) {
+    var si = 0;
+    var tick = function () {
+      steps.forEach(function (s, k) { s.classList.toggle('on', k === si); });
+      si = (si + 1) % steps.length;
+    };
+    tick();
+    if (!reduce) setInterval(tick, 1500);
+  }
+
+  /* project filter */
+  var chips = [].slice.call(document.querySelectorAll('.chip'));
+  var cards = [].slice.call(document.querySelectorAll('.proj'));
+  var count = document.getElementById('count');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.getAttribute('data-f');
+      var n = 0;
+      chips.forEach(function (x) {
+        var on = x === c;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      cards.forEach(function (card) {
+        var show = f === 'all' || card.getAttribute('data-cat') === f;
+        card.hidden = !show;
+        if (show) n++;
+      });
+      if (count) count.textContent = 'Showing ' + n + ' of ' + cards.length + ' projects';
+    });
+  });
+
+  /* pointer spotlight on cards */
+  if (window.matchMedia('(hover: hover)').matches) {
+    [].forEach.call(document.querySelectorAll('.spot'), function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* active section in nav */
+  var links = [].slice.call(document.querySelectorAll('nav a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(function (a) {
+      var t = document.querySelector(a.getAttribute('href'));
+      if (t) io.observe(t);
+    });
+  }
+
+  /* copy email */
+  var cbtn = document.getElementById('copy-email');
+  var etxt = document.getElementById('email-text');
+  if (cbtn && etxt) {
+    cbtn.addEventListener('click', function () {
+      var done = function () {
+        cbtn.textContent = 'Copied';
+        setTimeout(function () { cbtn.textContent = 'Copy email'; }, 1800);
+      };
+      var fallback = function () {
+        try {
+          var r = document.createRange();
+          r.selectNodeContents(etxt);
+          var s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+        } catch (e) {}
+      };
+      try { navigator.clipboard.writeText(etxt.textContent).then(done, fallback); }
+      catch (e) { fallback(); }
+    });
+  }
+
+  /* live neural network */
+  var cv = document.getElementById('net');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, nodes = [], edges = [], pulses = [];
+  var mouse = { x: -999, y: -999 };
+  var col = { edge: '#888', pulse: '#d9930d', accent: '#0d7f74', surface: '#fff' };
+  var raf = 0, last = 0, spawn = 0.3, onscreen = true;
+
+  function readColors() {
+    var s = getComputedStyle(root);
+    col.edge = s.getPropertyValue('--muted').trim() || col.edge;
+    col.pulse = s.getPropertyValue('--pulse').trim() || col.pulse;
+    col.accent = s.getPropertyValue('--accent').trim() || col.accent;
+    col.surface = s.getPropertyValue('--surface').trim() || col.surface;
+  }
+
+  function layout() {
+    var rect = cv.getBoundingClientRect();
+    W = rect.width; H = rect.height;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var layers = [3, 5, 5, 2];
+    var prev = null;
+    var padX = W * 0.11, padY = H * 0.16;
+    nodes = []; edges = []; pulses = [];
+    layers.forEach(function (n, li) {
+      var layer = [];
+      for (var i = 0; i < n; i++) {
+        var x = padX + (W - 2 * padX) * li / (layers.length - 1);
+        var y = padY + (H - 2 * padY) * (i + 0.5) / n;
+        var nd = { x: x, y: y, bx: x, by: y, l: li, glow: 0, ph: Math.random() * 6.28, out: [] };
+        nodes.push(nd); layer.push(nd);
+      }
+      if (prev) {
+        prev.forEach(function (a) {
+          layer.forEach(function (b) {
+            var e = { a: a, b: b };
+            edges.push(e); a.out.push(e);
+          });
+        });
+      }
+      prev = layer;
+    });
+    if (reduce) {
+      nodes.forEach(function (nd) { if (nd.l === 1 && nd.y < H * 0.6) nd.glow = 0.8; });
+      draw();
+    }
+  }
+
+  function fire(nd) {
+    nd.glow = 1;
+    if (!nd.out.length) return;
+    var must = nd.out[Math.floor(Math.random() * nd.out.length)];
+    nd.out.forEach(function (e) {
+      if (e === must || Math.random() < 0.4) {
+        if (pulses.length < 60) pulses.push({ e: e, t: 0, sp: 0.8 + Math.random() * 0.5 });
+      }
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = col.edge;
+    ctx.globalAlpha = 0.22;
+    ctx.beginPath();
+    edges.forEach(function (e) { ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); });
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    pulses.forEach(function (p) {
+      var a = p.e.a, b = p.e.b;
+      var x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t;
+      ctx.strokeStyle = col.pulse; ctx.lineWidth = 1.6; ctx.globalAlpha = 0.75;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(x, y); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.fillStyle = col.pulse;
+      ctx.beginPath(); ctx.arc(x, y, 3, 0, 6.2832); ctx.fill();
+    });
+    ctx.lineWidth = 1.5;
+    nodes.forEach(function (nd) {
+      var dx = nd.x - mouse.x, dy = nd.y - mouse.y;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      var r = 5 + (d < 70 ? (1 - d / 70) * 3 : 0);
+      if (nd.glow > 0.02) {
+        ctx.globalAlpha = nd.glow * 0.3; ctx.fillStyle = col.pulse;
+        ctx.beginPath(); ctx.arc(nd.x, nd.y, r + 5 + 12 * nd.glow, 0, 6.2832); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = nd.glow > 0.35 ? col.pulse : col.surface;
+      ctx.strokeStyle = nd.glow > 0.35 ? col.pulse : col.accent;
+      ctx.beginPath(); ctx.arc(nd.x, nd.y, r, 0, 6.2832); ctx.fill(); ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function frame(ts) {
+    raf = 0;
+    if (!onscreen || document.hidden) return;
+    var dt = Math.min(0.05, (ts - last) / 1000 || 0.016);
+    last = ts;
+    var t = ts / 1000;
+    nodes.forEach(function (nd) {
+      nd.x = nd.bx + Math.sin(t * 0.7 + nd.ph) * 3;
+      nd.y = nd.by + Math.cos(t * 0.6 + nd.ph) * 3;
+      if (nd.glow > 0) nd.glow = Math.max(0, nd.glow - dt * 1.3);
+    });
+    spawn -= dt;
+    if (spawn <= 0) {
+      spawn = 0.9 + Math.random() * 0.7;
+      var inputs = nodes.filter(function (n) { return n.l === 0; });
+      fire(inputs[Math.floor(Math.random() * inputs.length)]);
+    }
+    for (var i = pulses.length - 1; i >= 0; i--) {
+      var p = pulses[i];
+      p.t += dt * p.sp;
+      if (p.t >= 1) { fire(p.e.b); pulses.splice(i, 1); }
+    }
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+
+  function start() { if (!reduce && !raf && onscreen) raf = requestAnimationFrame(frame); }
+
+  readColors();
+  layout();
+  start();
+
+  cv.parentNode.addEventListener('pointermove', function (e) {
+    var r = cv.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  });
+  cv.parentNode.addEventListener('pointerleave', function () { mouse.x = -999; mouse.y = -999; });
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(function () { layout(); }).observe(cv);
+  } else {
+    window.addEventListener('resize', layout);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      onscreen = en[0].isIntersecting;
+      if (onscreen) start();
+    }).observe(cv);
+  }
+  document.addEventListener('visibilitychange', start);
+  function recolor() { readColors(); if (reduce) draw(); }
+  new MutationObserver(recolor).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  if (mq.addEventListener) mq.addEventListener('change', recolor);
+})();
+</script>
+</body>
+</html>

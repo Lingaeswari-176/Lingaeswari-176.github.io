@@ -116,7 +116,7 @@ dl.spec dd{margin:0;overflow-wrap:anywhere}
 .stat span{color:var(--muted);font-size:13px}
 
 /* about */
-.about p{margin:0;color:var(--muted);font-size:17px;max-width:70ch}
+.about .card p{margin:0;color:var(--muted);font-size:17px;max-width:70ch}
 .about .card{padding:26px}
 
 /* projects */
@@ -172,14 +172,37 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:48px 16px}
 @media (max-width:860px){.hero-grid,.feature{grid-template-columns:1fr}}
 @media (max-width:720px){.two{grid-template-columns:1fr}.brand{display:none}nav{margin-left:0}.count{margin-left:0;width:100%}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* v3 additions */
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:40;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--pulse));pointer-events:none}
+.roles{font:500 clamp(15px,2.4vw,19px)/1.4 var(--mono);color:var(--text);margin:-6px 0 16px;min-height:1.4em}
+.roles b{color:var(--accent);font-weight:500}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--accent);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.js-rv .rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.js-rv .rv.in{opacity:1;transform:none}
+.btn.sm{padding:8px 14px;font-size:13.5px;border-radius:10px}
+.pf{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.meta{font:500 12px var(--mono);color:var(--muted)}
+.ghbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.ghbar b{display:block;font:700 20px var(--display);letter-spacing:-.01em}
+.ghbar span{font:500 13px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.rcard{display:block;color:inherit;transition:transform .22s,border-color .22s}
+.rcard:hover{text-decoration:none;transform:translateY(-3px);border-color:var(--accent)}
+.rcard h3{text-transform:capitalize}
+.totop{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);z-index:25}
+.totop:hover{border-color:var(--accent);color:var(--accent)}
+footer a{color:var(--muted);margin:0 8px}
+footer a:hover{color:var(--text)}
 </style>
 </head>
 <body>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
 <header><div class="wrap">
   <a class="brand" href="#top">Lingaeswari K.</a>
   <nav aria-label="Sections">
-    <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#github">GitHub</a><a href="#experience">Experience</a>
     <a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
   </nav>
   <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme" title="Switch theme">
@@ -193,10 +216,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:48px 16px}
     <div>
       <span class="badge"><i></i>Microsoft Student Ambassador</span>
       <h1>Lingaeswari <span>Kathirvel</span></h1>
+      <p class="roles" aria-label="Agentic AI builder, NLP and ML engineer"><b>&gt;</b> <span id="role">Agentic AI builder</span><i class="caret" aria-hidden="true"></i></p>
       <p class="lead">Pre-final-year Computer Science student building agentic AI systems, NLP models and explainable machine learning. I like projects that go beyond notebooks and solve real problems.</p>
       <div class="btns">
         <a class="btn primary" href="#projects">View projects</a>
-        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
         <a class="btn" href="https://github.com/Lingaeswari-176">GitHub</a>
         <a class="btn" href="https://linkedin.com/in/lingaeswari-kathirvel-40636b328">LinkedIn</a>
       </div>
@@ -273,31 +297,54 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:48px 16px}
       <h3>ClaimWise AI</h3>
       <p>Explainable motor insurance claim verification and anomaly detection. It flags suspicious claims and shows why each one was flagged, so reviewers can trust and act on the result.</p>
       <span class="tag">Anomaly detection</span><span class="tag">Explainable AI</span><span class="tag">Python</span><span class="tag">ML</span>
+    
+      <div class="pf"><a class="btn sm" data-key="claim" href="https://github.com/Lingaeswari-176?tab=repositories" target="_blank" rel="noopener">View code on GitHub ↗</a><span class="meta"></span></div>
     </article>
     <article class="card spot proj" data-cat="nlp">
       <span class="kicker">Recommendation · NLP</span>
       <h3>Women Career Break Job Recommendation System</h3>
       <p>An AI job recommendation engine for women re-entering the workforce. Uses NLP for job description parsing and collaborative filtering for personalised matches.</p>
       <span class="tag">NLP</span><span class="tag">Collaborative filtering</span><span class="tag">Python</span>
+    
+      <div class="pf"><a class="btn sm" data-key="career" href="https://github.com/Lingaeswari-176?tab=repositories" target="_blank" rel="noopener">View code on GitHub ↗</a><span class="meta"></span></div>
     </article>
     <article class="card spot proj" data-cat="agents">
       <span class="kicker">LLM · Career tools</span>
       <h3>Interview Trainer Agent</h3>
       <p>An interview preparation assistant that generates domain-specific questions, evaluates answers and gives structured feedback using LLM pipelines.</p>
       <span class="tag">LLM</span><span class="tag">Agents</span><span class="tag">Python</span>
+    
+      <div class="pf"><a class="btn sm" data-key="interview" href="https://github.com/Lingaeswari-176?tab=repositories" target="_blank" rel="noopener">View code on GitHub ↗</a><span class="meta"></span></div>
     </article>
     <article class="card spot proj" data-cat="nlp">
       <span class="kicker">NLP · Classification</span>
       <h3>Fake News Detection</h3>
       <p>Binary classifier for fake news articles using TF-IDF with Logistic Regression and Naive Bayes, reaching 92% accuracy on the test set.</p>
       <span class="tag">TF-IDF</span><span class="tag">scikit-learn</span><span class="tag">92% accuracy</span>
+    
+      <div class="pf"><a class="btn sm" data-key="fake" href="https://github.com/Lingaeswari-176?tab=repositories" target="_blank" rel="noopener">View code on GitHub ↗</a><span class="meta"></span></div>
     </article>
     <article class="card spot proj" data-cat="ml">
       <span class="kicker">Supervised learning · ML</span>
       <h3>Tree Species Classification</h3>
       <p>Supervised classification model for tree species identification with feature selection, hyperparameter tuning and evaluation on accuracy, precision and recall.</p>
       <span class="tag">Random Forest</span><span class="tag">Decision Trees</span><span class="tag">scikit-learn</span>
+    
+      <div class="pf"><a class="btn sm" data-key="tree" href="https://github.com/Lingaeswari-176?tab=repositories" target="_blank" rel="noopener">View code on GitHub ↗</a><span class="meta"></span></div>
     </article>
+  </div>
+</div></section>
+
+<section id="github"><div class="wrap">
+  <p class="eyebrow">› github</p>
+  <h2>Code on GitHub</h2>
+  <p class="sub">Every project above lives on GitHub. My latest repositories load live from my profile.</p>
+  <div class="ghwrap">
+    <div class="card ghbar">
+      <div><b>@Lingaeswari-176</b><span id="gh-stats">github.com/Lingaeswari-176</span></div>
+      <a class="btn primary" href="https://github.com/Lingaeswari-176" target="_blank" rel="noopener">Visit my GitHub profile</a>
+    </div>
+    <div class="grid" id="gh-repos" hidden></div>
   </div>
 </div></section>
 
@@ -366,7 +413,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:48px 16px}
   </div>
 </div></section>
 </main>
-<footer>© 2026 Lingaeswari Kathirvel · Chennai, India</footer>
+<footer><div><a href="https://github.com/Lingaeswari-176">GitHub</a><a href="https://linkedin.com/in/lingaeswari-kathirvel-40636b328">LinkedIn</a><a href="resume.pdf">Resume</a></div><div style="margin-top:10px">© 2026 Lingaeswari Kathirvel · Chennai, India</div></footer>
+<button class="totop" id="totop" type="button" aria-label="Back to top" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <script>
 (function () {
@@ -492,6 +540,130 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:48px 16px}
       try { navigator.clipboard.writeText(etxt.textContent).then(done, fallback); }
       catch (e) { fallback(); }
     });
+  }
+
+  /* scroll progress and back to top */
+  var prog = document.getElementById('progress');
+  var totop = document.getElementById('totop');
+  function onScroll() {
+    var h = root.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(1, window.scrollY / h) : 0;
+    if (prog) prog.style.transform = 'scaleX(' + p + ')';
+    if (totop) totop.hidden = window.scrollY < 700;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if (totop) totop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  /* typed roles */
+  var roles = ['Agentic AI builder', 'NLP and ML engineer', 'Explainable ML enthusiast', 'Microsoft Student Ambassador'];
+  var rEl = document.getElementById('role');
+  if (rEl && !reduce) {
+    var ri = 0, ci = roles[0].length, del = true;
+    (function type() {
+      var w = roles[ri];
+      ci += del ? -1 : 1;
+      rEl.textContent = w.slice(0, ci);
+      var wait = del ? 32 : 62;
+      if (!del && ci === w.length) { del = true; wait = 1600; }
+      else if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; wait = 280; }
+      setTimeout(type, wait);
+    })();
+  }
+
+  /* reveal on scroll */
+  var rvs = [].slice.call(document.querySelectorAll('.stats,.about .card,.feature,.filters,.grid,.timeline,.skills,.two,.ghbar,.contact'));
+  rvs.forEach(function (el) { el.classList.add('rv'); });
+  if ('IntersectionObserver' in window && !reduce) {
+    root.classList.add('js-rv');
+    var ro = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.03 });
+    rvs.forEach(function (el) { ro.observe(el); });
+    setTimeout(function () { rvs.forEach(function (el) { el.classList.add('in'); }); }, 6000);
+  }
+
+  /* GitHub: link each project to its repository and list latest repos */
+  var GH_USER = 'Lingaeswari-176';
+  /* To pin an exact repository for a project, paste its full URL between the quotes. */
+  var OVERRIDE = { claim: '', career: '', interview: '', fake: '', tree: '' };
+  var MATCH = {
+    claim: /claim/,
+    career: /career|women|job|recommend/,
+    interview: /interview/,
+    fake: /fake|news/,
+    tree: /tree|species/
+  };
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function ago(d) {
+    var days = Math.round((Date.now() - new Date(d)) / 864e5);
+    if (days < 1) return 'today';
+    if (days < 31) return days + 'd ago';
+    var m = Math.round(days / 30);
+    return m < 12 ? m + 'mo ago' : Math.round(m / 12) + 'y ago';
+  }
+  [].forEach.call(document.querySelectorAll('a[data-key]'), function (a) {
+    var u = OVERRIDE[a.getAttribute('data-key')];
+    if (u) a.href = u;
+  });
+  function applyRepos(repos) {
+    if (!Array.isArray(repos)) return;
+    [].forEach.call(document.querySelectorAll('a[data-key]'), function (a) {
+      var k = a.getAttribute('data-key');
+      var hit = repos.filter(function (r) {
+        return MATCH[k] && MATCH[k].test(String(r.name).toLowerCase().replace(/[-_]/g, ' '));
+      })[0];
+      if (OVERRIDE[k]) { a.href = OVERRIDE[k]; }
+      else if (hit) { a.href = hit.html_url; }
+      var m = a.parentNode.querySelector('.meta');
+      if (hit && m) {
+        m.textContent = [hit.language, '\u2605 ' + hit.stargazers_count, 'updated ' + ago(hit.pushed_at)].filter(Boolean).join(' \u00b7 ');
+      }
+    });
+    var own = repos.filter(function (r) { return !r.fork; });
+    var stars = own.reduce(function (n, r) { return n + (r.stargazers_count || 0); }, 0);
+    var langs = {};
+    own.forEach(function (r) { if (r.language) langs[r.language] = (langs[r.language] || 0) + 1; });
+    var top = Object.keys(langs).sort(function (a, b) { return langs[b] - langs[a]; })[0];
+    var st = document.getElementById('gh-stats');
+    if (st && own.length) {
+      st.textContent = own.length + ' public repositories \u00b7 \u2605 ' + stars + (top ? ' \u00b7 mostly ' + top : '');
+    }
+    var latest = own.slice().sort(function (a, b) { return new Date(b.pushed_at) - new Date(a.pushed_at); }).slice(0, 6);
+    var grid = document.getElementById('gh-repos');
+    if (grid && latest.length) {
+      grid.innerHTML = latest.map(function (r) {
+        return '<a class="card rcard" href="' + esc(r.html_url) + '" target="_blank" rel="noopener">' +
+          '<span class="kicker">' + esc(r.language || 'Repository') + '</span>' +
+          '<h3>' + esc(String(r.name).replace(/[-_]/g, ' ')) + '</h3>' +
+          '<p>' + esc(r.description || 'No description yet.') + '</p>' +
+          '<span class="meta">\u2605 ' + esc(r.stargazers_count) + ' \u00b7 updated ' + esc(ago(r.pushed_at)) + '</span></a>';
+      }).join('');
+      grid.hidden = false;
+    }
+  }
+  try {
+    var cached = JSON.parse(sessionStorage.getItem('gh-repos-v1') || 'null');
+    if (cached && Date.now() - cached.t < 600000) applyRepos(cached.d);
+    else throw 0;
+  } catch (e) {
+    try {
+      fetch('https://api.github.com/users/' + GH_USER + '/repos?per_page=100&sort=pushed')
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (d) {
+          try { sessionStorage.setItem('gh-repos-v1', JSON.stringify({ t: Date.now(), d: d })); } catch (x) {}
+          applyRepos(d);
+        })
+        .catch(function () {});
+    } catch (x) {}
   }
 
   /* live neural network */
